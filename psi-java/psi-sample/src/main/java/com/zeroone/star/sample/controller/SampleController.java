@@ -14,6 +14,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -29,6 +30,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/sample")
 @Api(tags = "sample")
+@Validated
 public class SampleController implements SampleApis {
 
     @Resource
@@ -40,7 +42,7 @@ public class SampleController implements SampleApis {
     @PostMapping("/add-sample")
     @ApiOperation(value = "添加数据")
     @Override
-    public JsonVO<String> addSample(@RequestBody SampleAddDTO addDto) {
+    public JsonVO<String> addSample(@Validated @RequestBody SampleAddDTO addDto) {
         Sample sample = ms.addDtoToSample(addDto);
         if (service.save(sample)) {
             return JsonVO.success(sample.getId());
@@ -51,7 +53,7 @@ public class SampleController implements SampleApis {
     @PutMapping("/modify-sample")
     @ApiOperation(value = "修改数据")
     @Override
-    public JsonVO<String> modifySample(@RequestBody SampleDTO dto) {
+    public JsonVO<String> modifySample(@Validated @RequestBody SampleDTO dto) {
         if (service.updateById(ms.sampleDtoToSample(dto))) {
             return JsonVO.success(dto.getId());
         }
@@ -61,7 +63,7 @@ public class SampleController implements SampleApis {
     @GetMapping("/query-all")
     @ApiOperation(value = "查询所有数据")
     @Override
-    public JsonVO<PageDTO<SampleDTO>> queryAll(SampleQuery condition) {
+    public JsonVO<PageDTO<SampleDTO>> queryAll(@Validated SampleQuery condition) {
         return JsonVO.success(service.listAll(condition));
     }
 
