@@ -20,6 +20,7 @@
 #ifndef _SAMPLECONTROLLER_H_
 #define _SAMPLECONTROLLER_H_
 
+#include "ApiHelper.h"
 #include "domain/vo/BaseJsonVO.h"
 #include "domain/query/PageQuery.h"
 #include "../../Macros.h"
@@ -47,12 +48,7 @@ public:
 		API_HANDLER_RESP_VO(executeQuery(query));
 	}
 private: // 定义接口执行函数
-	StringJsonVO::Wrapper executeQuery(const PageQuery::Wrapper& query) {
-		std::cout << query->pageIndex.getValue({}) << " " << query->pageSize.getValue({}) << std::endl;
-		auto vo = StringJsonVO::createShared();
-		vo->success(ZH_WORDS_GETTER("test.resp"));
-		return vo;
-	}
+	StringJsonVO::Wrapper executeQuery(const PageQuery::Wrapper& query);
 };
 
 #include OATPP_CODEGEN_END(ApiController)

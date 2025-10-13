@@ -1,4 +1,3 @@
-
 /*
  Copyright Zero One Star. All rights reserved.
 
@@ -18,4 +17,12 @@
  limitations under the License.
 */
 #include "stdafx.h"
-//#include "SampleController.h"
+#include "SampleController.h"
+
+StringJsonVO::Wrapper SampleController::executeQuery(const PageQuery::Wrapper& query)
+{
+	std::cout << query->pageIndex.getValue({}) << " " << query->pageSize.getValue({}) << std::endl;
+	auto vo = StringJsonVO::createShared();
+	vo->success(ZH_WORDS_GETTER("test.resp"));
+	return vo;
+}
