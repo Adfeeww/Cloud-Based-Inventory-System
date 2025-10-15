@@ -16,6 +16,7 @@ import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import springfox.documentation.spring.web.json.Json;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -85,6 +86,17 @@ public class SampleController implements SampleApis {
             return JsonVO.success(ids);
         }
         return JsonVO.fail(null);
+    }
+
+    @GetMapping("/test-seata")
+    @ApiOperation(value = "测试Seata")
+    public JsonVO<String> testSeata() {
+        try {
+            service.testSeata();
+            return JsonVO.success("数据保存成功");
+        } catch (Exception e) {
+            return JsonVO.fail(e.getMessage());
+        }
     }
 }
 

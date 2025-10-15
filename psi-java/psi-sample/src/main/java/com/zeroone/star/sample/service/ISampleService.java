@@ -27,4 +27,10 @@ public interface ISampleService extends IService<Sample> {
      * @return 单条数据
      */
     SampleDTO getById(String id);
+
+    /**
+     * 测试seata
+     * @return 测试结果
+     */
+    int testSeata();
 }

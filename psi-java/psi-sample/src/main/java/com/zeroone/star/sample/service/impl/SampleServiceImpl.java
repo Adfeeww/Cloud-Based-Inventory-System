@@ -2,13 +2,15 @@ package com.zeroone.star.sample.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.project.dto.PageDTO;
 import com.zeroone.star.project.dto.sample.SampleDTO;
 import com.zeroone.star.project.query.sample.SampleQuery;
 import com.zeroone.star.sample.entity.Sample;
 import com.zeroone.star.sample.mapper.SampleMapper;
 import com.zeroone.star.sample.service.ISampleService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zeroone.star.sample.service.ISeataService;
+import io.seata.spring.annotation.GlobalTransactional;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -48,5 +50,28 @@ public class SampleServiceImpl extends ServiceImpl<SampleMapper, Sample> impleme
             return ms.sampleToSampleDto(sample);
         }
         return null;
+    }
+
+    @Resource
+    ISeataService ss;
+
+    @GlobalTransactional
+    @Override
+    public int testSeata() {
+        // 执行远程服务逻辑
+        Integer integer = ss.testSave();
+        if (integer == null || integer != 1) {
+            throw new RuntimeException("远程服务保存失败");
+        }
+        // 先执行本服务逻辑
+        Sample sample = new Sample();
+        sample.setName("测试");
+        sample.setSex("男");
+        sample.setAge(18);
+        int row = baseMapper.insert(sample);
+        if (row != 1) {
+            return 1;
+        }
+        throw new RuntimeException("本服务保存失败");
     }
 }

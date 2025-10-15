@@ -42,6 +42,7 @@
         <module>psi-sample-cpp</module>
         <module>psi-sample-ws</module>
         <module>psi-sample-rmq</module>
+        <module>psi-sample-seata</module>
     </modules>
     <properties>
         <!-- 项目版本号 -->
