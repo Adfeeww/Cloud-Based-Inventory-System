@@ -39,6 +39,7 @@
         <module>psi-doc</module>
         <module>psi-sample</module>
         <module>psi-sample-captcha</module>
+        <module>psi-sample-cpp</module>
     </modules>
     <properties>
         <!-- 项目版本号 -->
