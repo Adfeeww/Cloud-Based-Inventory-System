@@ -1,5 +1,6 @@
 package com.zeroone.star.ws.service;
 
+import cn.hutool.json.JSONUtil;
 import com.zeroone.star.ws.config.WebSocketConfig;
 import org.springframework.stereotype.Component;
 
@@ -90,5 +91,35 @@ public class ChatServer {
         // 获取用户ID
         String uid = session.getUserProperties().get("uid").toString();
         System.out.println("客户端（" + uid + "）错误信息：" + throwable.getMessage());
+    }
+
+    /**
+     * 通知客户端
+     * @param id 接收客户端的id
+     * @param msg 消息内容
+     */
+    public void notify(String id, Object msg) {
+        //群发消息
+        if (all.equalsIgnoreCase(id)) {
+            for (Session one : SESSION_POOL.values()) {
+                //发送消息
+                try {
+                    one.getBasicRemote().sendText(JSONUtil.toJsonStr(msg));
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+        //指定发送
+        else {
+            Session target = SESSION_POOL.get(id);
+            if (target != null) {
+                try {
+                    target.getBasicRemote().sendText(JSONUtil.toJsonStr(msg));
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
     }
 }

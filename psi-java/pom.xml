@@ -41,6 +41,7 @@
         <module>psi-sample-captcha</module>
         <module>psi-sample-cpp</module>
         <module>psi-sample-ws</module>
+        <module>psi-sample-rmq</module>
     </modules>
     <properties>
         <!-- 项目版本号 -->
