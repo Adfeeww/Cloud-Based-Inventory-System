@@ -152,11 +152,38 @@ void parseServerArgs(int argc, char* argv[]) {
 void testUseFastDfs() {
 	FastDfsClient dfs("192.168.220.128");
 	//string fileInfo = dfs.uploadFile("E://Images//20141011112406637.jpg.source.jpg");
-    //cout << fileInfo << endl;
+	//cout << fileInfo << endl;
 	string fileInfo = "group1/M00/00/00/oYYBAGjw-TGAIbegAAJV_g42wrA959.jpg";
 	//string filePath = "E:";
 	//dfs.downloadFile(fileInfo, &filePath);
 	std::cout << dfs.deleteFile(fileInfo) << std::endl;
+}
+
+#include "ExcelComponent.h"
+void testUseExcel() {
+	ExcelComponent excel;
+	string filename = "E://test.xlsx";
+	excel.writeVectorToFile(filename, "excel", [](ExcelComponent* excel) {
+		excel->addHeader({ "id", "name", "age" });
+		string name = YamlHelper().getString(&(ServerInfo::getInstance().getZhDictNode()), "excel.name");
+		int id = 1;
+		for (int row = 2; row < 12; row++)
+		{
+			int col = 1;
+			excel->setRowProperties(row);
+			excel->setCellValue(row, col++, std::to_string(id));
+			excel->setCellValue(row, col++, name + std::to_string(id++));
+			excel->setCellValue(row, col++, std::to_string(row));
+		}
+
+		});
+	auto readvec = ExcelComponent::readIntoVector(filename, "excel");
+    for (auto& row : readvec) {
+		for (auto& cell : row) {
+			std::cout << cell << " ";
+		}
+		std::cout << std::endl;
+	}
 }
 
 int main(int argc, char* argv[]) {
@@ -164,7 +191,10 @@ int main(int argc, char* argv[]) {
 	parseServerArgs(argc, argv);
 
 	// 测试使用FastDFS
-	testUseFastDfs();
+	//testUseFastDfs();
+
+	// 测试使用Excel
+	testUseExcel();
 
 #ifndef _RELEASE_DOC_
 	// 初始数据库连接

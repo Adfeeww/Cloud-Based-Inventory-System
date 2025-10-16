@@ -1,3 +1,5 @@
 test:
  summary: 测试接口
  resp: 我是返回值
+excel:
+  name: 测试
