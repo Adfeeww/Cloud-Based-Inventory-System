@@ -186,6 +186,12 @@ void testUseExcel() {
 	}
 }
 
+#include "RocketClient.h"
+void testUseMq() {
+	RocketClient rocketClient("192.168.220.128:9876");
+	cout << rocketClient.productMsgSync("cpp-test", "test msg") << endl;
+}
+
 int main(int argc, char* argv[]) {
 	// 服务器参数初始化
 	parseServerArgs(argc, argv);
@@ -194,7 +200,10 @@ int main(int argc, char* argv[]) {
 	//testUseFastDfs();
 
 	// 测试使用Excel
-	testUseExcel();
+	//testUseExcel();
+
+    // 测试使用MQ
+    testUseMq();
 
 #ifndef _RELEASE_DOC_
 	// 初始数据库连接
