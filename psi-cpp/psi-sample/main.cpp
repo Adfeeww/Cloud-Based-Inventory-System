@@ -28,6 +28,7 @@
 #include "NacosClient.h"
 #endif
 
+
 /**
  * 服务器参数解析
  * 注意：
@@ -147,9 +148,23 @@ void parseServerArgs(int argc, char* argv[]) {
 #endif
 }
 
+#include "FastDfsClient.h"
+void testUseFastDfs() {
+	FastDfsClient dfs("192.168.220.128");
+	//string fileInfo = dfs.uploadFile("E://Images//20141011112406637.jpg.source.jpg");
+    //cout << fileInfo << endl;
+	string fileInfo = "group1/M00/00/00/oYYBAGjw-TGAIbegAAJV_g42wrA959.jpg";
+	//string filePath = "E:";
+	//dfs.downloadFile(fileInfo, &filePath);
+	std::cout << dfs.deleteFile(fileInfo) << std::endl;
+}
+
 int main(int argc, char* argv[]) {
 	// 服务器参数初始化
 	parseServerArgs(argc, argv);
+
+	// 测试使用FastDFS
+	testUseFastDfs();
 
 #ifndef _RELEASE_DOC_
 	// 初始数据库连接
