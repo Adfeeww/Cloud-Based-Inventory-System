@@ -43,6 +43,7 @@
         <module>psi-sample-ws</module>
         <module>psi-sample-rmq</module>
         <module>psi-sample-seata</module>
+        <module>psi-sample-elk</module>
     </modules>
     <properties>
         <!-- 项目版本号 -->
