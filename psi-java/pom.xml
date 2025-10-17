@@ -45,6 +45,7 @@
         <module>psi-sample-seata</module>
         <module>psi-sample-elk</module>
         <module>psi-sample-ee</module>
+        <module>psi-sample-mongo</module>
     </modules>
     <properties>
         <!-- 项目版本号 -->
