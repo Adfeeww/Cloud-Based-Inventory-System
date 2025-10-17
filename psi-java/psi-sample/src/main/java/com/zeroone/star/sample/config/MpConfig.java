@@ -1,11 +1,13 @@
 package com.zeroone.star.sample.config;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
+import com.zeroone.star.project.components.user.UserHolder;
 import org.apache.ibatis.reflection.MetaObject;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 
+import javax.annotation.Resource;
 import java.time.LocalDateTime;
 
 /**
@@ -20,6 +22,8 @@ import java.time.LocalDateTime;
 @Configuration
 @ComponentScan("com.zeroone.star.project.config.mybatis")
 public class MpConfig {
+    @Resource
+    UserHolder uh;
 
     @Bean
     public MetaObjectHandler metaObjectHandler() {
@@ -27,11 +31,21 @@ public class MpConfig {
             @Override
             public void insertFill(MetaObject metaObject) {
                 this.strictInsertFill(metaObject, "createTime", LocalDateTime.class, LocalDateTime.now());
+                try {
+                    this.strictInsertFill(metaObject, "createBy", String.class, uh.getCurrentUser().getUsername());
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             }
 
             @Override
             public void updateFill(MetaObject metaObject) {
                 this.strictUpdateFill(metaObject, "updateTime", LocalDateTime.class, LocalDateTime.now());
+                try {
+                    this.strictUpdateFill(metaObject, "updateBy", String.class, uh.getCurrentUser().getUsername());
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             }
         };
     }
