@@ -192,6 +192,42 @@ void testUseMq() {
 	cout << rocketClient.productMsgSync("cpp-test", "test msg") << endl;
 }
 
+#include "MongoClient.h"
+#include "bsoncxx/json.hpp"
+void testUseMongo() { 
+    MongoClient mongoClient("mongodb://awei:123456@192.168.220.128:27017/firstDb");
+
+	// 测试添加一条数据
+	using bsoncxx::builder::basic::kvp;
+	using bsoncxx::builder::basic::make_array;
+	using bsoncxx::builder::basic::make_document;
+	auto doc_value = make_document(
+		kvp("name", "MongoDB"),
+		kvp("type", "database"),
+		kvp("count", 1),
+		kvp("versions", make_array("v6.0", "v5.0", "v4.4", "v4.2", "v4.0", "v3.6")),
+		kvp("info", make_document(kvp("x", 203), kvp("y", 102)))
+	);
+    mongoClient.addOne("test", doc_value.view());
+
+	// 测试添加多条数据
+	std::vector<bsoncxx::document::value> documents;
+	for (int i = 0 ; i < 10; i++)
+	{
+        documents.push_back(make_document(kvp("i", i)));
+	}
+    mongoClient.addMultiple("test1", documents);
+
+	// 测试查询数据
+    mongoClient.execute("test", [](mongocxx::collection* collection) {
+		auto cursor = collection->find(make_document(kvp("name", "MongoDB")));
+		for (auto doc : cursor)
+		{
+			std::cout << bsoncxx::to_json(doc) << std::endl;
+		}
+	});
+}
+
 int main(int argc, char* argv[]) {
 	// 服务器参数初始化
 	parseServerArgs(argc, argv);
@@ -203,7 +239,10 @@ int main(int argc, char* argv[]) {
 	//testUseExcel();
 
     // 测试使用MQ
-    testUseMq();
+    //testUseMq();
+
+    // 测试使用MongoDB
+    testUseMongo();
 
 #ifndef _RELEASE_DOC_
 	// 初始数据库连接
