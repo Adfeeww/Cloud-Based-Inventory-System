@@ -178,7 +178,7 @@ void testUseExcel() {
 
 		});
 	auto readvec = ExcelComponent::readIntoVector(filename, "excel");
-    for (auto& row : readvec) {
+	for (auto& row : readvec) {
 		for (auto& cell : row) {
 			std::cout << cell << " ";
 		}
@@ -194,8 +194,8 @@ void testUseMq() {
 
 #include "MongoClient.h"
 #include "bsoncxx/json.hpp"
-void testUseMongo() { 
-    MongoClient mongoClient("mongodb://awei:123456@192.168.220.128:27017/firstDb");
+void testUseMongo() {
+	MongoClient mongoClient("mongodb://awei:123456@192.168.220.128:27017/firstDb");
 
 	// 测试添加一条数据
 	using bsoncxx::builder::basic::kvp;
@@ -208,24 +208,34 @@ void testUseMongo() {
 		kvp("versions", make_array("v6.0", "v5.0", "v4.4", "v4.2", "v4.0", "v3.6")),
 		kvp("info", make_document(kvp("x", 203), kvp("y", 102)))
 	);
-    mongoClient.addOne("test", doc_value.view());
+	mongoClient.addOne("test", doc_value.view());
 
 	// 测试添加多条数据
 	std::vector<bsoncxx::document::value> documents;
-	for (int i = 0 ; i < 10; i++)
+	for (int i = 0; i < 10; i++)
 	{
-        documents.push_back(make_document(kvp("i", i)));
+		documents.push_back(make_document(kvp("i", i)));
 	}
-    mongoClient.addMultiple("test1", documents);
+	mongoClient.addMultiple("test1", documents);
 
 	// 测试查询数据
-    mongoClient.execute("test", [](mongocxx::collection* collection) {
+	mongoClient.execute("test", [](mongocxx::collection* collection) {
 		auto cursor = collection->find(make_document(kvp("name", "MongoDB")));
 		for (auto doc : cursor)
 		{
 			std::cout << bsoncxx::to_json(doc) << std::endl;
 		}
-	});
+		});
+}
+
+#include "RedisClient.h"
+void testUseRedis() {
+	RedisClient redisClient("192.168.220.128", 6379, "01star");
+	auto res = redisClient.execute<string>([](Redis* redis) {
+		redis->set("foo", "barnew");
+		return redis->get("foo").value();
+		});
+	cout << res << endl;
 }
 
 int main(int argc, char* argv[]) {
@@ -238,11 +248,14 @@ int main(int argc, char* argv[]) {
 	// 测试使用Excel
 	//testUseExcel();
 
-    // 测试使用MQ
-    //testUseMq();
+	// 测试使用MQ
+	//testUseMq();
 
-    // 测试使用MongoDB
-    testUseMongo();
+	// 测试使用MongoDB
+	//testUseMongo();
+
+	// 测试使用Redis
+	testUseRedis();
 
 #ifndef _RELEASE_DOC_
 	// 初始数据库连接
