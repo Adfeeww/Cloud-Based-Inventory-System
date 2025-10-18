@@ -1,0 +1,17 @@
+cus:
+ tag: 客户管理
+ query-all:
+  summary: 获取客户列表（条件+分页）
+ query-one:
+  summary: 获取指定客户详情
+ add:
+  summary: 新增客户
+ modify:
+  summary: 修改指定客户
+ delete:
+  summary: 删除指定客户（支持批量）
+ field:
+  id: ID
+  name: 客户名称
+  number: 客户编号
+  category: 客户类别

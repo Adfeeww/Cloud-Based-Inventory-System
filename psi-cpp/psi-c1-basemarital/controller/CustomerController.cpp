@@ -19,5 +19,27 @@
 #include "stdafx.h"
 #include "CustomerController.h"
 
+CustomerListPageJsonVO::Wrapper CustomerController::executeQueryAll(const CustomerQuery::Wrapper& query)
+{
+	return{};
+}
 
+CustomerDetailJsonVO::Wrapper CustomerController::executeQueryOne(const String& id)
+{
+	return {};
+}
 
+StringJsonVO::Wrapper CustomerController::executeAdd(const CustomerAddDTO::Wrapper& dto)
+{
+	return {};
+}
+
+StringJsonVO::Wrapper CustomerController::executeModify(const CustomerDetailDTO::Wrapper& dto)
+{
+	return {};
+}
+
+ListJsonVO<oatpp::web::server::api::ApiController::String>::Wrapper CustomerController::execRemove(const List<String> ids)
+{
+	return {};
+}
