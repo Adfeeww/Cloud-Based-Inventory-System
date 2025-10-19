@@ -1,0 +1,11 @@
+server:
+  port: ${sp.pdf}
+spring:
+  application:
+    name: ${sn.pdf}
+# pdf配置
+pdf:
+  # fop配置文件路径
+  conf: E:/Workspace/project-advice/zero-one-12psi/psi-java/psi-sample-pdf/src/main/resources/fop.xconf
+  # xsl-fo模板路径（目录）
+  template: E:/Workspace/project-advice/zero-one-12psi/psi-java/psi-sample-pdf/src/main/resources/freemarker
