@@ -6,6 +6,7 @@ import 'element-plus/es/components/message/style/css'
 import 'element-plus/es/components/message-box/style/css'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import './assets/main.css'
+import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
 // 使用ElementPlus和FcDesigner
 import FcDesigner from '@form-create/designer'
@@ -21,6 +22,10 @@ app.use(ElementPlus, { locale: zhCn })
 app.use(FcDesigner)
 
 app.mount('#app')
+
+for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+  app.component(key, component)
+}
 
 // 安装http插件
 import http from './plugins/http'

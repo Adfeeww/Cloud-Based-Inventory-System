@@ -64,6 +64,11 @@ const routes = [
         name: 'smydialog',
         path: '/sample/mydialog',
         component: () => import('@/views/sample/mydialog/Index.vue')
+      },
+      {
+        name: 'sinputlist',
+        path: '/sample/inputlist',
+        component: () => import('@/views/sample/inputList/InputListTest.vue')
       }
     ]
   }

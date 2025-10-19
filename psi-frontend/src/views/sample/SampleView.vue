@@ -193,6 +193,10 @@ const menus = reactive([
   {
     path: '/sample/mydialog',
     text: '自定义对话框'
+  },
+  {
+    path: '/sample/inputlist',
+    text: '通用标签管理组件'
   }
 ])
 </script>
