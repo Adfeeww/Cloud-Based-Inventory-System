@@ -111,7 +111,7 @@ const props = defineProps({
 })
 
 // 定义事件
-const emit = defineEmits(['refresh', 'import-data'])
+const emit = defineEmits(['add', 'batch', 'refresh', 'export', 'import-data'])
 
 // 控制弹窗
 const addDialogVisible = ref(false)
@@ -125,12 +125,14 @@ const matchedColumns = ref([])
 
 const openAddDialog = () => {
   addDialogVisible.value = true
+  emit('add')
 }
 
 // 打开批量操作弹窗
 const openBatchDialog = () => {
   batchDialogVisible.value = true
   activeTab.value = 'import' // 默认显示导入标签页
+  emit('batch')
 }
 
 // 关闭批量操作弹窗
@@ -389,6 +391,7 @@ const clearUploadedData = () => {
 }
 
 const exportData = () => {
+  emit('export')
   try {
     // 使用传入的数据，如果没有则使用示例数据
     const dataToExport = props.exportData.length > 0 ? props.exportData : [
@@ -416,7 +419,7 @@ const exportData = () => {
 
 // 刷新当前页面
 const onRefresh = () => {
-  window.location.reload()
+  emit('refresh')
 }
 </script>
 

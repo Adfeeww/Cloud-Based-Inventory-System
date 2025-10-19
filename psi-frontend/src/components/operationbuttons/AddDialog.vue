@@ -112,7 +112,7 @@
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, reactive, watch } from 'vue'
 import ContactDialog from './ContactDialog.vue'
 
 const props = defineProps({
