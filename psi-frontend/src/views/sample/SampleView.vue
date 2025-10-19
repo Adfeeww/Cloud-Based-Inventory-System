@@ -197,6 +197,10 @@ const menus = reactive([
   {
     path: '/sample/inputlist',
     text: '通用标签管理组件'
+  },
+  {
+    path: '/sample/operationbuttons',
+    text: '操作按钮组件'
   }
 ])
 </script>

@@ -73,12 +73,7 @@ const routes = [
       {
         name: 'soperationbuttons',
         path: '/sample/operationbuttons',
-        component: () => import('@/views/demo/OperationButtonsDemo.vue')
-      },
-      {
-        name: 'stest',
-        path: '/sample/test',
-        component: () => import('@/views/demo/TestPage.vue')
+        component: () => import('@/views/sample/demo/OperationButtonsDemo.vue')
       }
     ]
   }

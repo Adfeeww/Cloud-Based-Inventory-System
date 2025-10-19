@@ -109,7 +109,7 @@
 import { reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
-import InputList from '@/components/common/inputList/InputList.vue'
+import InputList from '@/components/inputList/InputList.vue'
 
 // 表单引用
 const formRef = ref<FormInstance>()

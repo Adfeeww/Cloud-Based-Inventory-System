@@ -13,7 +13,7 @@
 ```html
 <script setup lang="ts">
   // 导入组件和类型
-  import InputList from '@/components/common/inputList/InputList.vue'
+  import InputList from '@/components/inputList/InputList.vue'
 </script>
 ```
 
@@ -354,7 +354,7 @@ const handleValidationError = (message: string) => {
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import InputList from '@/components/common/inputList/InputList.vue'
+import InputList from '@/components/inputList/InputList.vue'
 
 // 表单数据
 const form = reactive({
