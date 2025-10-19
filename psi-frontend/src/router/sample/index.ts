@@ -69,6 +69,16 @@ const routes = [
         name: 'sinputlist',
         path: '/sample/inputlist',
         component: () => import('@/views/sample/inputList/InputListTest.vue')
+      },
+      {
+        name: 'soperationbuttons',
+        path: '/sample/operationbuttons',
+        component: () => import('@/views/demo/OperationButtonsDemo.vue')
+      },
+      {
+        name: 'stest',
+        path: '/sample/test',
+        component: () => import('@/views/demo/TestPage.vue')
       }
     ]
   }
