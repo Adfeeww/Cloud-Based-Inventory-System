@@ -47,6 +47,7 @@
         <module>psi-sample-ee</module>
         <module>psi-sample-mongo</module>
         <module>psi-sample-sms</module>
+        <module>psi-sample-mail</module>
     </modules>
     <properties>
         <!-- 项目版本号 -->
