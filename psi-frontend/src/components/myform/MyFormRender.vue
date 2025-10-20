@@ -99,22 +99,38 @@
     :="item.fprops"
     @change="$emit('update:model', $event)"
   />
+  <!-- 上传组件 -->
+  <CustomUpload
+    v-else-if="item.type === 'upload'"
+    :style="{ width: item.fprops?.width }"
+    :multiple="(item.fprops as MyFormUploadProps).multiple"
+    :accept="(item.fprops as MyFormUploadProps).accept"
+    :disabled="(item.fprops as MyFormUploadProps).disabled"
+    @change="handleCustomUploadChange"
+  />
   <!-- //FIXME 扩充其他表单组件需要在这里扩展代码 -->
 </template>
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import CustomUpload from '../CustomUpload/CustomUpload.vue'
 import type {
   MyFormItemAttr,
   MyFormSelectProps,
   MyFormCheckBoxGroupProps,
-  MyFormRadioBoxGroupProps
+  MyFormRadioBoxGroupProps,
+  MyFormUploadProps
 } from './type'
 
 // 定义组件属性
 const props = defineProps<{
   item: MyFormItemAttr
   model: any
+}>()
+
+// 定义事件
+const emit = defineEmits<{
+  'update:model': [value: any]
 }>()
 
 // 使用本地状态代替props.model
@@ -126,6 +142,28 @@ watch(
     localmodel.value = val
   }
 )
+
+/**
+ * 上传组件变化处理
+ * @param file 文件对象
+ * @param fileList 文件列表
+ */
+function handleUploadChange(file: any, fileList: any[]) {
+  localmodel.value = fileList
+  emit('update:model', fileList)
+}
+
+/**
+ * 自定义上传组件变化处理
+ * @param files 文件列表
+ */
+function handleCustomUploadChange(files: FileList | null) {
+  if (files) {
+    const fileArray = Array.from(files)
+    localmodel.value = fileArray
+    emit('update:model', fileArray)
+  }
+}
 </script>
 <style scoped>
 /* 解决内联模式宽度异常问题,设置一个默认宽度 */

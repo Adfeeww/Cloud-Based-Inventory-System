@@ -4,7 +4,9 @@ import { useUserStore } from '../stores/user'
 import { useTabStore } from '@/stores/tab'
 import type { RouteRecordRawArray } from '@/types/Route'
 
-const routes = []
+
+const routes: any[] = []
+
 routes.push(
   {
     path: '/:pathMatch(.*)*',
@@ -35,8 +37,9 @@ for (const path in mainRouter) {
   routes.push(...mainRouter[path].default)
 }
 
-// 读取示例演示模块路由
-if (import.meta.env.DEV) {
+// 读取示例演示模块路由（开发环境或显式开启示例开关时加载）
+const enableSample = import.meta.env.DEV || import.meta.env.VITE_ENABLE_SAMPLE === 'true'
+if (enableSample) {
   const sampleRouter = import.meta.glob<RouteRecordRawArray>('./sample/index.ts', { eager: true })
   for (const path in sampleRouter) {
     routes.push(...sampleRouter[path].default)
@@ -62,12 +65,10 @@ router.beforeEach(async function (to, from, next) {
     return
   }
 
-  // 放行示例模块访问
-  if (import.meta.env.DEV) {
-    if (to.path.indexOf('sample') !== -1) {
-      next()
-      return
-    }
+  // 放行示例模块访问（开发环境或显式开启示例开关时放行）
+  if (enableSample && to.path.indexOf('sample') !== -1) {
+    next()
+    return
   }
 
   // 判断本地是否记录token值

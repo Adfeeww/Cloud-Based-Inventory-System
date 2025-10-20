@@ -21,8 +21,6 @@ app.use(router)
 app.use(ElementPlus, { locale: zhCn })
 app.use(FcDesigner)
 
-app.mount('#app')
-
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
   app.component(key, component)
 }
@@ -34,3 +32,6 @@ app.use(http, { router })
 // 安装ElIcon
 import icon from './plugins/icon'
 app.use(icon)
+
+// 所有插件安装和全局组件注册完成后再挂载
+app.mount('#app')

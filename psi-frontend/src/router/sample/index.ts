@@ -74,6 +74,11 @@ const routes = [
         name: 'soperationbuttons',
         path: '/sample/operationbuttons',
         component: () => import('@/views/sample/demo/OperationButtonsDemo.vue')
+      },
+      {
+        name: 'sdocumentform',
+        path: '/sample/documentform',
+        component: () => import('@/components/forms/DocumentForm.vue')
       }
     ]
   }

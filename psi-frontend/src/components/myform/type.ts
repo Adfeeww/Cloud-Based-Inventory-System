@@ -41,6 +41,7 @@ export interface MyFormItemAttr {
     | 'radio'
     | 'radio-group'
     | 'file'
+    | 'upload'
   /** 表单组件属性 */
   fprops?: MyFormBaseProps
   /** 对应model的键名，对应表单数据中的字段名称 */
@@ -95,3 +96,4 @@ export type {
 export type { MyFormDatePickerProps } from './props/date'
 export type { MyFormCheckBoxProps, MyFormCheckBoxGroupProps } from './props/checkbox'
 export type { MyFormRadioBoxProps, MyFormRadioBoxGroupProps } from './props/radio'
+export type { MyFormUploadProps } from './props/upload'

@@ -201,6 +201,10 @@ const menus = reactive([
   {
     path: '/sample/operationbuttons',
     text: '操作按钮组件'
+  },
+  {
+    path: '/sample/documentform',
+    text: '单据表单演示'
   }
 ])
 </script>
