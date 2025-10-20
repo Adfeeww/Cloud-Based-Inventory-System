@@ -74,6 +74,11 @@ const routes = [
         name: 'soperationbuttons',
         path: '/sample/operationbuttons',
         component: () => import('@/views/sample/demo/OperationButtonsDemo.vue')
+      },
+      {
+        name: 'snormaltable',
+        path: '/sample/normaltable',
+        component: () => import('@/views/sample/normalTable/Index.vue')
       }
     ]
   }
