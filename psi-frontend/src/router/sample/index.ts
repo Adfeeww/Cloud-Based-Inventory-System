@@ -78,7 +78,7 @@ const routes = [
       {
         name: 'sdocumentform',
         path: '/sample/documentform',
-        component: () => import('@/components/documentfrom/DocumentForm.vue')
+        component: () => import('@/components/forms/DocumentForm.vue')
       }
     ]
   }
