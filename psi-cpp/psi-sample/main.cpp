@@ -238,6 +238,20 @@ void testUseRedis() {
 	cout << res << endl;
 }
 
+#include "PdfComponent.h"
+void testUsePdf() {
+	PdfComponent pdf;
+	// 添加一页
+	auto page1 = pdf.getNewPage();
+	pdf.drawTextCenter(ZH_WORDS_GETTER("test.summary"));
+	// 添加一页
+	auto page2 = pdf.getNewPage();
+	pdf.drawTextCenterH(ZH_WORDS_GETTER("test.summary"), 30);
+	pdf.drawTextCenterH(ZH_WORDS_GETTER("test.summary"), 30, page1);
+	// 保存到文件
+	pdf.saveDocToFile("/home/test.pdf");
+}
+
 int main(int argc, char* argv[]) {
 	// 服务器参数初始化
 	parseServerArgs(argc, argv);
@@ -255,7 +269,10 @@ int main(int argc, char* argv[]) {
 	//testUseMongo();
 
 	// 测试使用Redis
-	testUseRedis();
+	//testUseRedis();
+
+	// 测试使用PDF
+	testUsePdf();
 
 #ifndef _RELEASE_DOC_
 	// 初始数据库连接

@@ -18,6 +18,7 @@
 */
 #include "stdafx.h"
 #include "SampleController.h"
+#include <iostream>
 
 StringJsonVO::Wrapper SampleController::executeQuery(const PageQuery::Wrapper& query)
 {

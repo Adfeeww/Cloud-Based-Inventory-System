@@ -103,7 +103,7 @@ TEST(PdfTest, TestPictureCode) {
 	}
 
 	// 生成二维码到文件
-	std::string url = "www.baidu.com";
+	std::string url = "https://www.baidu.com";
 	success = PdfComponent::genPictureCodeToFile(filepath, 200, 150, url, "QRCode");
 	if (success)
 	{

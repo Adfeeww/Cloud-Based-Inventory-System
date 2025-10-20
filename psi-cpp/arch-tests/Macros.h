@@ -25,7 +25,7 @@
 #endif
 
 #ifndef TEST_NS_NAMESPACE
-#define TEST_NS_NAMESPACE "4833404f-4b82-462e-889a-3c508160c6b4"
+#define TEST_NS_NAMESPACE "psi-cpp-dev"
 #endif
 
 //////////////////////////////////////////////////////////////////////////
