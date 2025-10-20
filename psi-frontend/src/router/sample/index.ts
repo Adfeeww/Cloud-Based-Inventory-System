@@ -64,6 +64,16 @@ const routes = [
         name: 'smydialog',
         path: '/sample/mydialog',
         component: () => import('@/views/sample/mydialog/Index.vue')
+      },
+      {
+        name: 'sampleReportButtonTable',
+        path: '/sample/reportButtonTable',
+        component: () => import('@/views/sample/reportButtonTable/reportButtonTable.vue')
+      },
+      {
+        name: 'sampleReportDetail',
+        path: '/sample/reportButtonTable/detail',
+        component: () => import('@/views/sample/reportButtonTable/reportDetail.vue')
       }
     ]
   }

@@ -194,5 +194,10 @@ const menus = reactive([
     path: '/sample/mydialog',
     text: '自定义对话框'
   }
+  ,
+  {
+    path: '/sample/reportButtonTable',
+    text: '报表按钮表格'
+  }
 ])
 </script>
