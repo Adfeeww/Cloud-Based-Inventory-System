@@ -201,6 +201,15 @@ const menus = reactive([
   {
     path: '/sample/operationbuttons',
     text: '操作按钮组件'
+  },
+  // 数据表格组件示例
+  {
+    path: '/sample/datatable',
+    text: '结算表格组件'
+  },
+  {
+    path: '/sample/mydatatable',
+    text: '商品数据表格组件'
   }
 ])
 </script>

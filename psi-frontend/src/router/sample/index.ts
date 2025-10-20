@@ -74,6 +74,17 @@ const routes = [
         name: 'soperationbuttons',
         path: '/sample/operationbuttons',
         component: () => import('@/views/sample/demo/OperationButtonsDemo.vue')
+      },
+      // 数据表格组件示例
+      {
+        name: 'sdatatable',
+        path: '/sample/datatable',
+        component: () => import('@/views/sample/datatable/Index.vue')
+      },
+      {
+        name: 'smydatatable',
+        path: '/sample/mydatatable',
+        component: () => import('@/views/sample/mydatatable/Index.vue')
       }
     ]
   }
