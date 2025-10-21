@@ -21,8 +21,8 @@
       <el-table-column 
         prop="title" 
         label="选项名" 
-        width="120"
         align="center"
+        min-width="120"
       />
     </el-table>
     
@@ -39,6 +39,7 @@
 import { ref, watch, nextTick } from "vue";
 import { ElTable, ElMessage } from 'element-plus';
 
+// 定义列类型接口
 export interface TableColumn {
   title: string;
   key: string;
