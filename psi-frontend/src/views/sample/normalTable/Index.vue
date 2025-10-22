@@ -1,51 +1,60 @@
-<!--
- * @Author: f1-duanhong 1271736670@qq.com
- * @Date: 2025-10-20 22:48:29
- * @LastEditors: f1-duanhong 1271736670@qq.com
- * @LastEditTime: 2025-10-20 22:56:19
- * @FilePath: \psi-frontend\src\views\sample\normalTable\Index.vue
- * @Description: 演示表格目录下通用表格组件NormalTable的使用
--->
+<template>
+  <div class="supplier-document-page">
+    <div class="page-header">
+      <h1>供应商单据展示</h1>
+      <el-button type="primary" @click="fetchData">刷新数据</el-button>
+    </div>
+
+    <NormalTable
+      ref="normalTableRef"
+      :params="tableParams"
+      :api="getSupplierDocuments"
+      :tabdatacolumns="tableColumns"
+    >
+      <el-table-column prop="belongOrg" label="所属组织" min-width="120" />
+      <el-table-column prop="supplier" label="供应商" min-width="120" />
+      <el-table-column prop="documentTime" label="单据时间" min-width="120" />
+      <el-table-column prop="documentNo" label="单据编号" min-width="180" />
+    </NormalTable>
+  </div>
+  <h1>客户交易记录</h1>
+  <tree-table-example />
+</template>
+
 <script lang="ts" setup>
 import { ref } from 'vue'
 import NormalTable from '@/components/normaltable/NormalTable.vue'
+import TreeTableExample from './TreeTableExample.vue'
+
+// 表格列配置
+const tableColumns = ref([
+  { prop: 'belongOrg', label: '所属组织', minWidth: 120 },
+  { prop: 'supplier', label: '供应商', minWidth: 120 },
+  { prop: 'documentTime', label: '单据时间', minWidth: 120 },
+  { prop: 'documentNo', label: '单据编号', minWidth: 180 }
+])
 
 // 模拟获取供应商单据数据的接口
 const getSupplierDocuments = (params: any) => {
   return new Promise((resolve) => {
-    // 这里模拟接口返回数据，实际开发中替换为真实接口请求
     const mockData = {
-      content: [
-        {
-          id: 1,
-          belongOrg: '默认组织',
-          supplier: '中创集团',
-          documentTime: '2024-10-24',
-          documentNo: 'CGDD2410241254104'
-        },
-        {
-          id: 2,
-          belongOrg: '默认组织',
-          supplier: '依诺',
-          documentTime: '2024-10-26',
-          documentNo: 'CGDD2410261127201'
-        },
-        {
-          id: 3,
-          belongOrg: '默认组织',
-          supplier: '塑料供应商',
-          documentTime: '2024-10-26',
-          documentNo: 'CGDD2410261321162'
-        }
-        // 可根据需要添加更多模拟数据
-      ],
+      content: Array.from({ length: 30 }, (_, index) => ({
+        id: index + 1,
+        belongOrg: '默认组织',
+        supplier: `供应商${index + 1}`,
+        documentTime: '2024-10-24',
+        documentNo: `CGDD2410241254${index.toString().padStart(3, '0')}`
+      })),
       pageable: {
         pageSize: params.size,
         pageNumber: params.page - 1
       },
-      totalElements: 149 // 总条数，与图中一致
+      totalElements: 30
     }
-    resolve(mockData)
+
+    resolve({
+      data: mockData
+    })
   })
 }
 
@@ -53,41 +62,45 @@ const normalTableRef = ref()
 const tableParams = ref({})
 
 const fetchData = () => {
-  normalTableRef.value.getTableData()
-}
-
-const handleSelectChange = (selectedRows) => {
-  console.log('选中的行数据：', selectedRows)
+  normalTableRef.value?.getTableData()
+  console.log('刷新表格')
 }
 </script>
-
-<template>
-  <div class="supplier-document-page">
-    <h1>供应商单据展示</h1>
-    <el-button type="primary" @click="fetchData">刷新数据</el-button>
-    <NormalTable
-      ref="normalTableRef"
-      :is-multiple-select="true"
-      :is-show-index="true"
-      :pageable="true"
-      :params="tableParams"
-      :api="getSupplierDocuments"
-      @selectChange="handleSelectChange"
-    >
-      <el-table-column prop="belongOrg" label="所属组织" />
-      <el-table-column prop="supplier" label="供应商" />
-      <el-table-column prop="documentTime" label="单据时间">
-        <template #default="scope">
-          {{ scope.row.documentTime }}
-        </template>
-      </el-table-column>
-      <el-table-column prop="documentNo" label="单据编号" />
-    </NormalTable>
-  </div>
-</template>
 
 <style scoped>
 .supplier-document-page {
   padding: 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+/* 确保表格容器占满剩余空间 */
+:deep(.table-container) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 确保el-table占满容器 */
+:deep(.el-table) {
+  flex: 1;
+}
+
+/* 如果表格数据很少时，确保表格仍然占满高度 */
+:deep(.el-table__body-wrapper) {
+  flex: 1;
 }
 </style>

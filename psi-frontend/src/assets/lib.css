@@ -328,25 +328,20 @@
 .tablePagination {
   overflow-x: auto;
   padding: 6px 2px;
-  border: 1px solid #ebeef5;
-  border-top: none;
   font-weight: bold;
 }
 .tablePagination * {
   font-size: 12px !important;
 }
-.tablePagination > *,
+/* .tablePagination > *, */
+.tablePagination .el-pagination__total,
+.tablePagination .el-input__wrapper,
 .tablePagination .el-pager li,
 .tablePagination .el-input__inner,
-.tablePagination .el-input__icon,
-.tablePagination .el-select {
+.tablePagination .el-input__icon {
   height: 24px !important;
   min-width: 20px !important;
   line-height: 24px !important;
-}
-.tablePagination .el-select__wrapper {
-  height: 24px !important;
-  padding: 0 12px;
 }
 .tablePagination .el-pager .more::before {
   line-height: 24px !important;
