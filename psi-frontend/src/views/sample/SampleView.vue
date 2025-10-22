@@ -205,6 +205,15 @@ const menus = reactive([
   {
     path: '/sample/documentform',
     text: '单据表单演示'
+  },
+  // 数据表格组件示例
+  {
+    path: '/sample/datatable',
+    text: '结算表格组件'
+  },
+  {
+    path: '/sample/mydatatable',
+    text: '商品数据表格组件'
   }
 ])
 </script>
