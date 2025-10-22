@@ -7,6 +7,7 @@ import 'element-plus/es/components/message-box/style/css'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import './assets/main.css'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+import '@/assets/lib.css' // 引入公用库CSS
 
 // 使用ElementPlus和FcDesigner
 import FcDesigner from '@form-create/designer'

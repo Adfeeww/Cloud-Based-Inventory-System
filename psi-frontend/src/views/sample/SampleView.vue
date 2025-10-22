@@ -219,6 +219,8 @@ const menus = reactive([
   {
     path: '/sample/reportButtonTable',
     text: '报表按钮表格'
+    path: '/sample/normaltable',
+    text: '报表目录内含表格组件'
   }
 ])
 </script>
