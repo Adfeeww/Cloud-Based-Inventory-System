@@ -90,6 +90,14 @@ const routes = [
         name: 'smydatatable',
         path: '/sample/mydatatable',
         component: () => import('@/views/sample/mydatatable/Index.vue')
+        name: 'sampleReportButtonTable',
+        path: '/sample/reportButtonTable',
+        component: () => import('@/views/sample/reportButtonTable/reportButtonTable.vue')
+      },
+      {
+        name: 'sampleReportDetail',
+        path: '/sample/reportButtonTable/detail',
+        component: () => import('@/views/sample/reportButtonTable/reportDetail.vue')
       }
     ]
   }

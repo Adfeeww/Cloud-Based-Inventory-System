@@ -215,5 +215,10 @@ const menus = reactive([
     path: '/sample/mydatatable',
     text: '商品数据表格组件'
   }
+  ,
+  {
+    path: '/sample/reportButtonTable',
+    text: '报表按钮表格'
+  }
 ])
 </script>
