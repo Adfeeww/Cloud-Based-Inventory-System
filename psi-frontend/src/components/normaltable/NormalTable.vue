@@ -97,6 +97,10 @@
         @size-change="handlePageSizeChange"
         @current-change="handleCurrentPageChange"
       />
+      <!-- 状态栏插槽，放在分页组件右侧 -->
+      <section class="status-slot">
+        <slot name="status" :table="tableRef" :props="props"></slot>
+      </section>
       <!-- 底部插槽，用于支持扩展底部操作栏或表格底部标注 -->
       <section class="footer-slot">
         <slot name="footer" :table="tableRef" :props="props"></slot>
@@ -317,13 +321,13 @@ defineExpose({
   height: 100% !important;
 }
 .table-footer {
-  padding: 1% 0.5%;
+  padding: 0.5%;
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: flex-start;
   border: 1px solid #ebeef5;
-  border-top: none;
+
   .footer-slot {
     display: flex;
     justify-content: flex-start;

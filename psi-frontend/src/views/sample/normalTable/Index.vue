@@ -5,26 +5,28 @@
       <el-button type="primary" @click="fetchData">刷新数据</el-button>
     </div>
 
-    <NormalTable
-      ref="normalTableRef"
-      :tabdata="tableData"
-      :tabdatacolumns="tableColumns"
-      @page-change="handlePageChange"
-    >
-      <!-- 可以通过插槽自定义单元格内容 -->
-      <template #customercell="{ column, row }">
-        <template v-if="column.prop === 'documentNo'">
-          <el-tag type="primary">{{ row.documentNo }}</el-tag>
+    <div style="background-color: #fff; padding: 10px 5px">
+      <NormalTable
+        ref="normalTableRef"
+        :tabdata="tableData"
+        :tabdatacolumns="tableColumns"
+        @page-change="handlePageChange"
+      >
+        <!-- 可以通过插槽自定义单元格内容 -->
+        <template #customercell="{ column, row }">
+          <template v-if="column.prop === 'documentNo'">
+            <el-tag type="primary">{{ row.documentNo }}</el-tag>
+          </template>
+          <template v-else>
+            {{ row[column.prop] }}
+          </template>
         </template>
-        <template v-else>
-          {{ row[column.prop] }}
-        </template>
-      </template>
-    </NormalTable>
+      </NormalTable>
+    </div>
   </div>
 
   <div class="customer-record-section">
-    <h1>客户交易记录</h1>
+    <h1>客户交易记录（展示树形结构）</h1>
     <tree-table-example />
   </div>
 </template>
@@ -84,7 +86,7 @@ const handlePageChange = async (pageInfo: any) => {
 // 获取数据
 const fetchData = async (pageInfo: any = {}) => {
   try {
-    const result: any = await getSupplierDocuments(pageInfo)
+    const result: any = await getSupplierDocuments()
     const data = result.data
 
     // 更新表格数据
