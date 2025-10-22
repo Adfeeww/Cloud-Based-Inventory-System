@@ -7,64 +7,104 @@
 
     <NormalTable
       ref="normalTableRef"
-      :params="tableParams"
-      :api="getSupplierDocuments"
+      :tabdata="tableData"
       :tabdatacolumns="tableColumns"
+      @page-change="handlePageChange"
     >
-      <el-table-column prop="belongOrg" label="所属组织" min-width="120" />
-      <el-table-column prop="supplier" label="供应商" min-width="120" />
-      <el-table-column prop="documentTime" label="单据时间" min-width="120" />
-      <el-table-column prop="documentNo" label="单据编号" min-width="180" />
+      <!-- 可以通过插槽自定义单元格内容 -->
+      <template #customercell="{ column, row }">
+        <template v-if="column.prop === 'documentNo'">
+          <el-tag type="primary">{{ row.documentNo }}</el-tag>
+        </template>
+        <template v-else>
+          {{ row[column.prop] }}
+        </template>
+      </template>
     </NormalTable>
   </div>
-  <h1>客户交易记录</h1>
-  <tree-table-example />
+
+  <div class="customer-record-section">
+    <h1>客户交易记录</h1>
+    <tree-table-example />
+  </div>
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import NormalTable from '@/components/normaltable/NormalTable.vue'
 import TreeTableExample from './TreeTableExample.vue'
+import { createPageDTO } from '@/components/normaltable/type'
+
+// 表格数据
+const tableData = ref(
+  createPageDTO({
+    pageIndex: 1,
+    pageSize: 20,
+    total: 0,
+    rows: []
+  })
+)
 
 // 表格列配置
 const tableColumns = ref([
-  { prop: 'belongOrg', label: '所属组织', minWidth: 120 },
-  { prop: 'supplier', label: '供应商', minWidth: 120 },
-  { prop: 'documentTime', label: '单据时间', minWidth: 120 },
-  { prop: 'documentNo', label: '单据编号', minWidth: 180 }
+  { prop: 'belongOrg', label: '所属组织', minWidth: 120, align: 'center' },
+  { prop: 'supplier', label: '供应商', minWidth: 120, align: 'center' },
+  { prop: 'documentTime', label: '单据时间', minWidth: 120, align: 'center' },
+  { prop: 'documentNo', label: '单据编号', minWidth: 180, align: 'center' }
 ])
 
-// 模拟获取供应商单据数据的接口
-const getSupplierDocuments = (params: any) => {
+// 模拟获取供应商单据数据
+const getSupplierDocuments = async () => {
   return new Promise((resolve) => {
-    const mockData = {
-      content: Array.from({ length: 30 }, (_, index) => ({
-        id: index + 1,
-        belongOrg: '默认组织',
-        supplier: `供应商${index + 1}`,
-        documentTime: '2024-10-24',
-        documentNo: `CGDD2410241254${index.toString().padStart(3, '0')}`
-      })),
-      pageable: {
-        pageSize: params.size,
-        pageNumber: params.page - 1
-      },
-      totalElements: 30
-    }
+    setTimeout(() => {
+      const mockData = {
+        content: Array.from({ length: 5 }, (_, index) => ({
+          id: index + 1,
+          belongOrg: '默认组织',
+          supplier: `供应商${index + 1}`,
+          documentTime: '2024-10-24',
+          documentNo: `CGDD2410241254${index.toString().padStart(3, '0')}`
+        })),
+        totalElements: 5
+      }
 
-    resolve({
-      data: mockData
-    })
+      resolve({
+        data: mockData
+      })
+    }, 500)
   })
 }
 
-const normalTableRef = ref()
-const tableParams = ref({})
-
-const fetchData = () => {
-  normalTableRef.value?.getTableData()
-  console.log('刷新表格')
+// 分页变化处理
+const handlePageChange = async (pageInfo: any) => {
+  console.log('分页变化:', pageInfo)
+  await fetchData(pageInfo)
 }
+
+// 获取数据
+const fetchData = async (pageInfo: any = {}) => {
+  try {
+    const result: any = await getSupplierDocuments(pageInfo)
+    const data = result.data
+
+    // 更新表格数据
+    tableData.value = createPageDTO({
+      pageIndex: pageInfo.pageIndex || tableData.value.pageIndex,
+      pageSize: pageInfo.pageSize || tableData.value.pageSize,
+      total: data.totalElements,
+      rows: data.content
+    })
+  } catch (error) {
+    console.error('获取数据失败:', error)
+  }
+}
+
+const normalTableRef = ref()
+
+// 组件挂载时加载数据
+onMounted(() => {
+  fetchData()
+})
 </script>
 
 <style scoped>
@@ -74,7 +114,6 @@ const fetchData = () => {
   display: flex;
   flex-direction: column;
 }
-
 .page-header {
   display: flex;
   justify-content: space-between;
@@ -82,25 +121,16 @@ const fetchData = () => {
   margin-bottom: 16px;
   flex-shrink: 0;
 }
-
 .page-header h1 {
   margin: 0;
+  color: #303133;
 }
-
-/* 确保表格容器占满剩余空间 */
-:deep(.table-container) {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+.customer-record-section {
+  margin-top: 30px;
+  padding: 20px;
 }
-
-/* 确保el-table占满容器 */
-:deep(.el-table) {
-  flex: 1;
-}
-
-/* 如果表格数据很少时，确保表格仍然占满高度 */
-:deep(.el-table__body-wrapper) {
-  flex: 1;
+.customer-record-section h1 {
+  color: #303133;
+  margin-bottom: 16px;
 }
 </style>

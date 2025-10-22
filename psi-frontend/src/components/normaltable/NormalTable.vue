@@ -16,7 +16,8 @@
       border
       :data="tabdata.rows"
       :="reltabattr"
-      v-loading="loading"
+      @row-dblclick="handleRowDblclick"
+      @selection-change="handleSelectionChange"
     >
       <!-- 多选列 -->
       <el-table-column v-if="istabmultiple" type="selection" width="55" />
@@ -28,7 +29,15 @@
         </template>
       </el-table-column>
       <!-- 序号列 -->
-      <el-table-column v-if="istabseq" fixed type="index" label="序号" width="60" :index="index" />
+      <el-table-column
+        v-if="istabseq"
+        fixed
+        type="index"
+        label="序号"
+        width="60"
+        align="center"
+        :index="index"
+      />
       <!-- 数据列 -->
       <el-table-column
         v-for="(column, index) in tabdatacolumns"
@@ -81,9 +90,9 @@
         size="small"
         layout="prev, pager, next, jumper, sizes, total"
         :page-sizes="[10, 20, 50, 100]"
-        :total="pagehelper.totalElements"
-        v-model:current-page="pagehelper.page"
-        v-model:page-size="pagehelper.size"
+        :total="tabdata.total"
+        :current-page="tabdata.pageIndex"
+        :page-size="tabdata.pageSize"
         :pager-count="pagerCount || 7"
         @size-change="handlePageSizeChange"
         @current-change="handleCurrentPageChange"
@@ -97,9 +106,8 @@
 </template>
 
 <script setup lang="ts" generic="T extends Object">
-import { type PropType, computed, ref, reactive, onMounted, watch } from 'vue'
+import { type PropType, computed, ref } from 'vue'
 import type { TableInstance } from 'element-plus'
-import { isEqual } from 'lodash-es'
 import {
   type MyTableAttr,
   type MyTableColumn,
@@ -151,30 +159,6 @@ const props = defineProps({
     type: Array as PropType<MyTableOperationsBtn[]>,
     default: () => []
   },
-  /** 是否展示loading */
-  isShowLoading: {
-    type: Boolean,
-    default: false
-  },
-  /** 接口传参（查询参数） */
-  params: {
-    type: Object as PropType<Record<string, any>>,
-    default: () => ({})
-  },
-  /** 是否自动加载数据 */
-  autoLoad: {
-    type: Boolean,
-    default: true
-  },
-  /** 接口 */
-  api: Function as PropType<(params: any) => Promise<any>>,
-  /** 接口回调 */
-  dataCallBack: Function as PropType<(data: any) => any>,
-  /** 是否比较两次表格是否相等 */
-  compare: {
-    type: Boolean,
-    default: true
-  },
   /** 空内容文本 */
   emptyText: {
     type: String,
@@ -183,7 +167,7 @@ const props = defineProps({
   /** 页码数量 */
   pagerCount: {
     type: Number,
-    default: 1
+    default: 7
   }
 })
 
@@ -218,85 +202,41 @@ const tabopercolumnattr = computed<MyTableOperationsColumn>(() => {
   return defaultCol
 })
 
-// 响应式数据
-const loading = ref(false)
-const pagehelper = reactive({
-  page: 1,
-  size: 20,
-  totalElements: 0
-})
-
 // 序号计算
 function index(val: number) {
-  return (pagehelper.page - 1) * pagehelper.size + val + 1
+  return (props.tabdata.pageIndex - 1) * props.tabdata.pageSize + val + 1
 }
 
 /**
- * 声明emit事件 - 移除了行双击事件
+ * 声明emit事件
  */
 const emit = defineEmits<{
   /** 分页事件 */
   (event: 'page-change', data: PageDTO<T>): void
+  /** 选中行事件 */
+  (event: 'selection-change', data: Array<T>): void
+  /** 行双击事件 */
+  (event: 'row-dbclick', data: T): void
   /** 操作栏点击事件 */
   (event: 'taboper-click', index: number, row: T, evtname: string): void
-  /** 更新总数事件 */
-  (event: 'updateTotal', total: number): void
-  // 移除了 'row-dbclick' 事件
+  /** 更新表格数据事件 */
+  (event: 'update:tabdata', data: PageDTO<T>): void
 }>()
 
 /**
- * 获取表格数据
+ * 多选框选中行发生改变时候触发
+ * @param rows 当前选择的行
  */
-async function getTableData(isPageChange?: boolean) {
-  if (!props.api) return
-
-  if (props.isShowLoading) loading.value = true
-
-  const params = props.istabpage
-    ? Object.assign({}, props.params, {
-        page: pagehelper.page,
-        size: pagehelper.size
-      })
-    : props.params
-
-  try {
-    const res = await props.api(params)
-    console.log('API返回数据:', res) // 待删除
-    const { data } = res
-    console.log('解析后的data:', data) // 待删除
-    const content = props.dataCallBack
-      ? props.dataCallBack(data.content || data.rows || data)
-      : data.content || data.rows || data
-
-    // 数据比较逻辑
-    if (props.compare) {
-      if (!isEqual(props.tabdata.rows, content)) {
-        props.tabdata.rows = content
-      }
-    } else {
-      props.tabdata.rows = content
-    }
-
-    // 更新分页信息
-    if (props.istabpage && data) {
-      pagehelper.size = data.pageable?.pageSize || data.size || pagehelper.size
-      pagehelper.page = data.pageable?.pageNumber + 1 || data.page || pagehelper.page
-      pagehelper.totalElements = data.totalElements || data.total || pagehelper.totalElements
-      emit('updateTotal', pagehelper.totalElements)
-    }
-  } catch (error) {
-    console.error('获取表格数据失败:', error)
-  } finally {
-    loading.value = false
-  }
+function handleSelectionChange(rows: T[]) {
+  emit('selection-change', rows)
 }
 
 /**
- * 搜索方法
+ * 双击行触发事件
+ * @param row 当前双击的行
  */
-function search() {
-  pagehelper.page = 1
-  getTableData()
+function handleRowDblclick(row: T) {
+  emit('row-dbclick', row)
 }
 
 /**
@@ -304,9 +244,11 @@ function search() {
  * @param val 每页数据条数
  */
 const handlePageSizeChange = (val: number) => {
-  pagehelper.size = val
-  pagehelper.page = 1
-  getTableData(true)
+  emit('update:tabdata', {
+    ...props.tabdata,
+    pageSize: val,
+    pageIndex: 1
+  })
 }
 
 /**
@@ -314,34 +256,14 @@ const handlePageSizeChange = (val: number) => {
  * @param val 当前页码
  */
 const handleCurrentPageChange = (val: number) => {
-  pagehelper.page = val
-  getTableData(true)
+  emit('update:tabdata', {
+    ...props.tabdata,
+    pageIndex: val
+  })
 }
-
-// 监听参数变化，自动重新加载数据
-watch(
-  () => props.params,
-  () => {
-    if (props.autoLoad) {
-      pagehelper.page = 1
-      getTableData()
-    }
-  },
-  { deep: true }
-)
-
-// 组件挂载时自动加载数据
-onMounted(() => {
-  if (props.autoLoad && props.api) {
-    getTableData()
-  }
-})
 
 // 暴露方法给父组件
 defineExpose({
-  getTableData,
-  search,
-  pagehelper,
   tableData: () => props.tabdata.rows,
   tableRef,
   // 树形表格相关方法
@@ -363,9 +285,21 @@ defineExpose({
 <style lang="scss" scoped>
 .table-container {
   width: 100%;
-  height: calc(100% - 80px);
+  height: calc(100vh - 180px);
   background-color: #ffffff;
   box-sizing: border-box;
+  /* 确保表格容器占满剩余空间 */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+/* 确保el-table占满容器 */
+:deep(.el-table) {
+  flex: 1;
+}
+/* 如果表格数据很少时，确保表格仍然占满高度 */
+:deep(.el-table__body-wrapper) {
+  flex: 1;
 }
 .table-header {
   display: flex;
