@@ -159,8 +159,9 @@ import type { PropType } from 'vue'
 
 // 定义FormData的模型
 interface LogisticsInfo {
-  company: string
-  trackingNo: string
+  key: string
+  name: string
+  number: string
 }
 
 interface FormData extends Record<string, any> {
@@ -216,7 +217,7 @@ const formdata = reactive<FormData>({
   documentCost: undefined,
   documentBaseCost: undefined,
   documentFee: undefined,
-  logistics: { company: '', trackingNo: '' },
+  logistics: { key: 'auto', name: '自动识别', number: '' },
   actualAmount: undefined,
   arrivalDate: '',
   receivedAmount: undefined,
@@ -323,14 +324,14 @@ watch(documentAmountTotal, (total) => {
 const supplierMore = computed(() => {
   // 示例：根据 relatedPerson 推导默认承运商/编号前缀
   const person = formdata.relatedPerson
-  if (!person) return {}
+  if (!person) return []
   if (person === 'zhangsan') {
-    return { defaultCarrier: '顺丰速运', snPrefix: 'SF-' }
+    return ['默认承运商: 顺丰速运', '编号前缀: SF-']
   }
   if (person === 'lisi') {
-    return { defaultCarrier: '中通快递', snPrefix: 'ZTO-' }
+    return ['默认承运商: 中通快递', '编号前缀: ZTO-']
   }
-  return {}
+  return []
 })
 </script>
 

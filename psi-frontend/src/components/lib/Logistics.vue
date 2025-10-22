@@ -1,110 +1,196 @@
 <template>
-	<section class="logistics-container">
-		<el-row :gutter="8">
-			<el-col :span="10">
-				<el-form-item label-width="0" class="no-label">
-					<el-select
-						v-model="localValue.company"
-						filterable
-						placeholder="请选择物流公司"
-						style="width: 100%"
-					>
-						<el-option
-							v-for="opt in companyOptions"
-							:key="opt"
-							:label="opt"
-							:value="opt"
-						/>
-					</el-select>
-				</el-form-item>
-			</el-col>
-			<el-col :span="14">
-				<el-form-item label-width="0" class="no-label">
-					<el-input
-						v-model="localValue.trackingNo"
-						placeholder="请输入物流单号"
-						maxlength="64"
-						clearable
-					/>
-				</el-form-item>
-			</el-col>
-		</el-row>
-	</section>
+	<el-input 
+		:class="['logistics', { moreIco: more.length > 0 }]" 
+		v-model="number" 
+		@input="inputChange" 
+		:placeholder="placeholder"
+	>
+		<template #prefix>
+			<el-dropdown placement="top" trigger="click" @command="command">
+				<span class="el-dropdown-link">
+					<el-tooltip placement="bottom" effect="light">
+						<template #content>{{ mold.name }}</template>
+						<i class="el-icon-truck"></i>
+					</el-tooltip>
+				</span>
+				<template #dropdown>
+					<el-dropdown-menu>
+						<template v-for="list in lists" :key="list.key">
+							<el-dropdown-item :command="list.key">{{ list.name }}</el-dropdown-item>
+						</template>
+					</el-dropdown-menu>
+				</template>
+			</el-dropdown>
+		</template>
+		<template #suffix>
+			<div class="icoGroup">
+				<i class="el-icon-link" @click="openLink"></i>
+				<template v-if="more.length > 0">
+					<el-divider direction="vertical"></el-divider>
+					<el-popover placement="top" trigger="hover">
+						<template #reference>
+							<i class="el-icon-arrow-down"></i>
+						</template>
+						<ul class="moreInfo">
+							<template v-for="item in more" :key="item">
+								<li>{{ item }}</li>
+							</template>
+						</ul>
+					</el-popover>
+				</template>
+			</div>
+		</template>
+	</el-input>
 </template>
 
-<script setup lang="ts">
-import { reactive, watch, toRefs, computed } from 'vue'
+<script setup>
+import { ref, reactive, computed, watch, onMounted } from 'vue'
+import { useLogisticsStore } from '@/stores/logistics'
+import { ElMessage } from 'element-plus'
 
-interface LogisticsInfo {
-	company: string
-	trackingNo: string
+const props = defineProps({
+	// {key:auto,name:'自动识别',number:'000000'}
+	modelValue: {
+		required: true,
+		type: Object
+	},
+	placeholder: {
+		type: String,
+		default: "请输入物流单号"
+	},
+	more: {
+		type: Array,
+		default: () => []
+	}
+})
+
+const emit = defineEmits(['update:modelValue'])
+
+const logisticsStore = useLogisticsStore()
+
+const mold = reactive({
+	key: 'auto',
+	name: '自动识别'					
+})
+
+const lists = ref([])
+const number = ref("")
+
+// 初始化
+const init = () => {
+	// 初始数据
+	logisticsStore.enabledLogistics.forEach(item => {
+		lists.value.push(item)
+	})
 }
 
-const props = defineProps<{
-	modelValue: LogisticsInfo | undefined
-	more?: Record<string, any>
-}>()
+// 数据处理
+const handle = () => {
+	let obj = Object.assign({}, props.modelValue)
+	number.value = obj.number
+	mold.key = obj.key
+	mold.name = obj.name
+}
 
-const emit = defineEmits<{
-	(event: 'update:modelValue', value: LogisticsInfo): void
-}>()
+// 物流改变
+const command = (key) => {
+	let find = lists.value.find(item => item.key == key)
+	mold.key = find.key
+	mold.name = find.name
+	emit('update:modelValue', { key: find.key, name: find.name, number: number.value })
+}
 
-const defaultValue: LogisticsInfo = { company: '', trackingNo: '' }
-const localValue = reactive<LogisticsInfo>({ ...(props.modelValue ?? defaultValue) })
+// 单号改变
+const inputChange = (val) => {
+	emit('update:modelValue', { key: mold.key, name: mold.name, number: val })
+}
 
-// 常见物流公司选项；与历史用法保持一致场景可在父级传参扩展
-const companyOptions = computed<string[]>(() => [
-	'顺丰速运',
-	'中通快递',
-	'圆通速递',
-	'申通快递',
-	'韵达快递',
-	'邮政快递包裹',
-	'京东快递',
-	'德邦快递'
-])
+// 物流查询
+const openLink = () => {
+	if (!number.value || number.value.trim() === '') {
+		ElMessage.warning("物流单号不可为空!")
+	} else {
+		let parm = { nu: number.value }
+		mold.key == 'auto' || (parm.com = mold.key)
+		window.open('https://www.kuaidi100.com/chaxun?' + objToParm(parm))
+	}
+}
 
-// 外部值变化时同步本地
+// 工具函数：对象转参数（需要根据你的项目实际情况调整）
+const objToParm = (obj) => {
+	return Object.keys(obj).map(key => {
+		return encodeURIComponent(key) + '=' + encodeURIComponent(obj[key])
+	}).join('&')
+}
+
+// 工具函数：比较对象（需要根据你的项目实际情况调整）
+const comparison = (obj1, obj2) => {
+	return JSON.stringify(obj1) === JSON.stringify(obj2)
+}
+
+// 监听外部值变化
 watch(
 	() => props.modelValue,
 	(val) => {
-		Object.assign(localValue, val ?? defaultValue)
+		!comparison(val, { key: mold.key, name: mold.name, number: number.value }) && handle()
 	},
 	{ deep: true }
 )
 
-// 本地变化时抛出更新
-watch(
-	() => ({ ...localValue }),
-	(val) => emit('update:modelValue', val as LogisticsInfo),
-	{ deep: true }
-)
-
-// 预留：根据供应商联动默认公司或编号前缀等
-watch(
-	() => props.more,
-	(more) => {
-		if (!more) return
-		// 示例：当存在供应商默认承运商时回填
-		if (more.defaultCarrier && !localValue.company) {
-			localValue.company = more.defaultCarrier
-		}
-		// 示例：当存在供应商编号前缀时自动补全
-		if (more.snPrefix && localValue.trackingNo?.startsWith?.(more.snPrefix) === false) {
-			// 仅在未填写或未包含前缀时提示性预填
-			if (!localValue.trackingNo) {
-				localValue.trackingNo = `${more.snPrefix}`
-			}
-		}
-	},
-	{ deep: true, immediate: true }
-)
+onMounted(() => {
+	init()
+	handle()
+})
 </script>
 
 <style scoped>
-.no-label :deep(.el-form-item__content) {
-	margin-left: 0 !important;
+.logistics {
+	width: 100%;
+}
+
+.el-dropdown-menu {
+	max-height: 220px;
+	overflow: auto;
+}
+
+:deep(.el-dropdown-menu .popper__arrow) {
+	display: none;
+}
+
+.moreIco :deep(.el-input__inner) {
+	padding-left: 22px;
+	padding-right: 50px;
+}
+
+.moreInfo {
+	list-style: none;
+	margin: 0;
+	padding: 8px;
+}
+
+.moreInfo li {
+	font-size: 12px;
+	line-height: 20px;
+}
+
+.icoGroup {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.icoGroup i {
+	cursor: pointer;
+	color: #909399;
+}
+
+.icoGroup i:hover {
+	color: #409eff;
+}
+
+.el-dropdown-link {
+	cursor: pointer;
+	display: flex;
+	align-items: center;
 }
 </style>
-
-
