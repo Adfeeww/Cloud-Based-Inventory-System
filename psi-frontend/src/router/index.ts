@@ -22,6 +22,13 @@ routes.push(
     path: '/error',
     name: 'Error',
     component: () => import('../views/status/500.vue')
+  },
+
+  {
+    //操作弹窗测试路由
+    path: '/operation-test',
+    name: 'operation-test',
+    component: () => import('@/views/OperationPopTableTest.vue')
   }
 )
 
