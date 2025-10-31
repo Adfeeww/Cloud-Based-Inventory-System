@@ -103,7 +103,10 @@ PayloadDTO p; \
 p.putAuthority("SUPER_ADMIN"); \
 p.setUsername(CommandLineEnvironment::GetOption("name", "roumiou")); \
 p.setId(CommandLineEnvironment::GetOption("id", "1")); \
-p.setExp(3600 * 30)
+p.setExp(3600 * 30); \
+p.setAvatar(CommandLineEnvironment::GetOption("avatar", "")); \
+p.setFrameId(CommandLineEnvironment::GetOption("fid", "0")); \
+p.setFrameName(CommandLineEnvironment::GetOption("fname", "default"))
 
 TEST(JwtTest, TestRsa) {
 	TEST_CREATE_PAYLOAD();
