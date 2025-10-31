@@ -47,7 +47,7 @@ class PayloadDTO
 {
 public:
 	// 获取状态码对应的枚举值名称
-	static std::string getCodeName(PayloadCode code) 
+	static std::string getCodeName(PayloadCode code)
 	{
 		switch (code)
 		{
@@ -87,6 +87,12 @@ private:
 	// 数据状态系信息
 	PayloadCode code;
 	// TIP：新增属性字段在后面添加即可
+	// 头像地址
+	std::string avatar;
+	// 组织id
+	std::string frameId;
+	// 组织名称
+	std::string frameName;
 public:
 	PayloadDTO()
 	{
@@ -95,13 +101,16 @@ public:
 		this->sub = "";
 		this->setCode(PayloadCode::SUCCESS);
 		// 注意：新增属性字段赋值默认值在后面补充即可
+		this->setAvatar("");
+		this->setFrameId("");
+		this->setFrameName("");
 	}
 	PayloadDTO(std::string _sub, int64_t _exp, std::string _username, std::list<std::string> _authorities) :
 		sub(_sub), exp(_exp), username(_username), authorities(_authorities)
 	{
 		this->setCode(PayloadCode::SUCCESS);
 	}
-	
+
 	// getter/setter
 	std::string getSub() const { return sub; }
 	void setSub(std::string val) { sub = val; }
@@ -118,10 +127,16 @@ public:
 	std::string getToken() const { return token; }
 	void setToken(std::string val) { token = val; }
 	// 注意：新增属性字段后需要补充getter/setter
+	std::string getAvatar() const { return avatar; }
+	void setAvatar(std::string val) { avatar = val; }
+	std::string getFrameId() const { return frameId; }
+	void setFrameId(std::string val) { frameId = val; }
+	std::string getFrameName() const { return frameName; }
+	void setFrameName(std::string val) { frameName = val; }
 
 	// 添加权限
 	void putAuthority(std::string authstr) { authorities.push_back(authstr); }
-	
+
 	// 将Payload的属性转换到jwt_object中
 	// 注意：新增属性字段后需要维护此方法
 	template<class T>
@@ -134,11 +149,14 @@ public:
 		// 转换id
 		obj->add_claim("id", id);
 		// TIP：新增字段在后面补充即可
+		obj->add_claim("avatar", avatar);
+		obj->add_claim("frameId", frameId);
+		obj->add_claim("frameName", frameName);
 	}
 
 	// 将jwt_object的属性转换到Payload中
 	// 注意：新增属性字段后需要维护此方法
-	void propToPayload(jwt::jwt_object* obj) 
+	void propToPayload(jwt::jwt_object* obj)
 	{
 		// 获取负载信息
 		auto payload = obj->payload();
@@ -150,12 +168,18 @@ public:
 		// 转换用户名
 		setUsername(payload.get_claim_value<std::string>("user_name"));
 		// 转换数字类型id
-		if (_payload["id"].is_number()) 
+		if (_payload["id"].is_number())
 			setId(std::to_string(_payload["id"].get<int64_t>()));
 		// 转换字符串类型id
 		else
 			setId(_payload["id"].get<std::string>());
 		// TIP：新增字段在后面补充即可
+		if (_payload.contains("avatar"))
+			setAvatar(_payload["avatar"].get<std::string>());
+		if (_payload.contains("frameId"))
+			setFrameId(_payload["frameId"].get<std::string>());
+		if (_payload.contains("frameName"))
+			setFrameName(_payload["frameName"].get<std::string>());
 	}
 };
 
