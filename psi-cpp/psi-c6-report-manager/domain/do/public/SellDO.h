@@ -1,0 +1,95 @@
+#pragma once
+#ifndef _SELLDO_H_
+#define _SELLDO_H_
+#include "../DoInclude.h"
+
+/**
+ * œ˙ €µ•DO
+ */
+class SellDO :public BaseDO
+{
+	// œ˙ €µ•Œ®“ª±Í ∂
+    MYSQL_SYNTHESIZE(string, id, Id);
+	// πÿ¡™µ•æ›£®SOR£©
+	MYSQL_SYNTHESIZE(string, source, Source);
+	// À˘ Ù◊È÷Ø
+	MYSQL_SYNTHESIZE(string, frame, Frame);
+    // øÕªßID
+	MYSQL_SYNTHESIZE(string, customer, Customer);
+	// µ•æ› ±º‰
+	MYSQL_SYNTHESIZE(string, time, Time);
+    // µ•æ›±‡∫≈
+    MYSQL_SYNTHESIZE(string, number, Number);
+	// µ•æ›Ω∂Ó£®Œ¥ø€ºı’€ø€°¢À∞∑—«∞£©
+    MYSQL_SYNTHESIZE(double, total, Total);
+	//  µº Ω∂Ó£®ø€ºı’€ø€∫Û£©
+    MYSQL_SYNTHESIZE(double, actual, Actual);
+	//  µ ’Ω∂Ó£®øÕªß µº ÷ß∏∂£©
+	MYSQL_SYNTHESIZE(double, money, Money);
+	// µ•æ›∑—”√£®∂ÓÕ‚∑—”√»Á‘À∑—°¢ ÷–¯∑—£©
+    MYSQL_SYNTHESIZE(double, cost, Cost);
+	// Ω·À„’ÀªßID
+	MYSQL_SYNTHESIZE(string, account, Account);
+	// πÿ¡™»À‘±ID£®»Áœ˙ €‘±£©
+	MYSQL_SYNTHESIZE(string, people, People);
+	// ŒÔ¡˜–≈œ¢£®JSON∏Ò Ω£©
+	MYSQL_SYNTHESIZE(string, logistics, Logistics);
+	// µ•æ›∏Ωº˛£®∏Ωº˛ID¡–±Ì£©
+	MYSQL_SYNTHESIZE(string, file, File);
+    // ±∏◊¢–≈œ¢
+    MYSQL_SYNTHESIZE(string, data, Data);
+	// ¿©’π–≈œ¢£®JSON∏Ò Ω£©
+	MYSQL_SYNTHESIZE(string, more, More);
+	// …Û∫À◊¥Ã¨[0:Œ¥…Û∫À|1:“—…Û∫À]
+	MYSQL_SYNTHESIZE(int, examine, Examine);
+	// ∫Àœ˙◊¥Ã¨[0:Œ¥∫Àœ˙|1:≤ø∑÷∫Àœ˙|2:“—∫Àœ˙]
+	MYSQL_SYNTHESIZE(int, nucleus, Nucleus);
+	// ∑—”√◊¥Ã¨[0:Œ¥Ω·À„|1:≤ø∑÷Ω·À„|2:“—Ω·À„|3:Œﬁ–ËΩ·À„]
+	MYSQL_SYNTHESIZE(int, cse, Cse);
+	// ∑¢∆±◊¥Ã¨[0:Œ¥ø™∆±|1:≤ø∑÷ø™∆±|2:“—ø™∆±|3:Œﬁ–Ëø™æﬂ]
+	MYSQL_SYNTHESIZE(int, invoice, Invoice);
+	// ∫À∂‘◊¥Ã¨[0:Œ¥∫À∂‘|1:“—∫À∂‘]
+	MYSQL_SYNTHESIZE(int, check, Check);
+	// ÷∆µ•»ÀID
+	MYSQL_SYNTHESIZE(string, user, User);
+
+public:
+	SellDO("sell") : BaseDO("sell")
+    {
+		// ÷˜º¸◊÷∂Œ£®∑«ø’+÷˜º¸£©
+        MYSQL_ADD_FIELD_PK("id", "s", id);
+		// Ω®±Ì ± NOT NULL µƒ◊÷∂Œ£®__NULL_ABLE__=false£©
+		MYSQL_ADD_FIELD_NULLABLE("frame", "s", frame, false);
+		MYSQL_ADD_FIELD_NULLABLE("customer", "s", customer, false);
+		MYSQL_ADD_FIELD_NULLABLE("time", "dt", time, false);
+		MYSQL_ADD_FIELD_NULLABLE("number", "s", number, false);
+		MYSQL_ADD_FIELD_NULLABLE("total", "d", total, false);
+		MYSQL_ADD_FIELD_NULLABLE("actual", "d", actual, false);
+		MYSQL_ADD_FIELD_NULLABLE("money", "d", money, false);
+		MYSQL_ADD_FIELD_NULLABLE("cost", "d", cost, false);
+		MYSQL_ADD_FIELD_NULLABLE("examine", "i", examine, false);
+		MYSQL_ADD_FIELD_NULLABLE("nucleus", "i", nucleus, false);
+		MYSQL_ADD_FIELD_NULLABLE("cse", "i", cse, false);
+		MYSQL_ADD_FIELD_NULLABLE("invoice", "i", invoice, false);
+		MYSQL_ADD_FIELD_NULLABLE("check", "i", check, false);
+		MYSQL_ADD_FIELD_NULLABLE("user", "s", user, false);
+		// Ω®±Ì ±‘ –ÌŒ™NULLµƒ◊÷∂Œ£®__NULL_ABLE__=true£©
+		MYSQL_ADD_FIELD_NULLABLE("source", "s", source, true);
+		MYSQL_ADD_FIELD_NULLABLE("account", "s", account, true);
+		MYSQL_ADD_FIELD_NULLABLE("people", "s", people, true);
+		MYSQL_ADD_FIELD_NULLABLE("logistics", "s", logistics, true);
+		MYSQL_ADD_FIELD_NULLABLE("file", "s", file, true);
+		MYSQL_ADD_FIELD_NULLABLE("data", "s", data, true);
+		MYSQL_ADD_FIELD_NULLABLE("more", "s", more, true);
+    }
+};
+<<<<<<< HEAD
+typedef std::shared_ptr<SellDO> PtrSellDO;
+#endif // SELL_DO_H
+=======
+
+// ∂®“Â“ª∏ˆ÷«ƒ‹÷∏’Î±√˚∑Ω±„ π”√
+typedef std::shared_ptr<SellDO> PtrSellDO;
+
+#endif // !_SELLDO_H_
+>>>>>>> remotes/origin/c6-v1.0-ËÄÅÂá°Â§´‰øóÂ≠ê
